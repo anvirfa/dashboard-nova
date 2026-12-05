@@ -52,10 +52,11 @@ Desarrollar un dashboard interactivo en R Shiny que responda diez preguntas de a
 
 ## 2.3 Enlaces del proyecto
 
-- **Repositorio en GitHub:** [https://github.com/anvirfa/dashboard-nova](https://github.com/anvirfa/dashboard-nova)
-- **Dashboard publicado en shinyapps.io:** [https://anvirfa.shinyapps.io/dashboard-nova/](https://anvirfa.shinyapps.io/dashboard-nova/)
-- **Informe publicado en RPubs:** [https://rpubs.com/anvirfa/dashboard-nova](https://rpubs.com/anvirfa/dashboard-nova)
-- **Presentación publicada en RPubs:** [https://rpubs.com/anvirfa/presentacion-nova](https://rpubs.com/anvirfa/presentacion-nova)
+- **Repositorio en GitHub:** [https://github.com/anvirfa/dashboard-nova](https://github.com/anvirfa/dashboard-nova){target="_blank"}
+- **Dashboard publicado en shinyapps.io:** [https://anvirfa.shinyapps.io/dashboard-nova/](https://anvirfa.shinyapps.io/dashboard-nova/){target="_blank"}
+- **Informe publicado en RPubs:** [https://rpubs.com/anvirfa/dashboard-nova](https://rpubs.com/anvirfa/dashboard-nova){target="_blank"}
+- **Presentación publicada en RPubs:** [https://rpubs.com/anvirfa/presentacion-nova](https://rpubs.com/anvirfa/presentacion-nova){target="_blank"}
+- **Video del proyecto en YouTube:** [https://www.youtube.com/watch?v=Qp-hM2NmhRc](https://www.youtube.com/watch?v=Qp-hM2NmhRc){target="_blank"}
 
 ---
 

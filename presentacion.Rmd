@@ -160,23 +160,28 @@ tr:nth-child(even) td {
 ### Enlaces del proyecto
 
 <div class="box-note">
-**Dashboard interactivo (shinyapps.io):**<br>
-[anvirfa.shinyapps.io/dashboard-nova](https://anvirfa.shinyapps.io/dashboard-nova/)
+<strong>Dashboard interactivo (shinyapps.io):</strong><br>
+<a href="https://anvirfa.shinyapps.io/dashboard-nova/" target="_blank">anvirfa.shinyapps.io/dashboard-nova</a>
 </div>
 
 <div class="box-note">
-**Informe técnico (RPubs):**<br>
-[rpubs.com/anvirfa/dashboard-nova](https://rpubs.com/anvirfa/dashboard-nova)
+<strong>Informe técnico (RPubs):</strong><br>
+<a href="https://rpubs.com/anvirfa/dashboard-nova" target="_blank">rpubs.com/anvirfa/dashboard-nova</a>
 </div>
 
 <div class="box-note">
-**Presentación ejecutiva (RPubs):**<br>
-[rpubs.com/anvirfa/presentacion-nova](https://rpubs.com/anvirfa/presentacion-nova)
+<strong>Presentación ejecutiva (RPubs):</strong><br>
+<a href="https://rpubs.com/anvirfa/presentacion-nova" target="_blank">rpubs.com/anvirfa/presentacion-nova</a>
 </div>
 
 <div class="box-note">
-**Repositorio de código (GitHub):**<br>
-[github.com/anvirfa/dashboard-nova](https://github.com/anvirfa/dashboard-nova)
+<strong>Repositorio de código (GitHub):</strong><br>
+<a href="https://github.com/anvirfa/dashboard-nova" target="_blank">github.com/anvirfa/dashboard-nova</a>
+</div>
+
+<div class="box-note">
+<strong>Video demostrativo (YouTube):</strong><br>
+<a href="https://www.youtube.com/watch?v=Qp-hM2NmhRc" target="_blank">youtube.com/watch?v=Qp-hM2NmhRc</a>
 </div>
 </div>
 </div>
@@ -204,7 +209,7 @@ tr:nth-child(even) td {
 
 - **Interfaz:** Se organiza en 5 pestañas temáticas alineadas a las 10 preguntas de negocio (más un comparativo mensual de ventas por tienda), con filtros dinámicos por tienda (Todas, P1, P2, P3) y año (2022–2025), guía rápida de uso, mensajes de validación, KPIs reactivos, tooltips dinámicos, tabla resumen ponderada y modelo lineal descriptivo por Mínimos Cuadrados Ordinarios (MCO).
 
-- **Publicación web:** Disponible en [shinyapps.io/dashboard-nova](https://anvirfa.shinyapps.io/dashboard-nova/) y [GitHub](https://github.com/anvirfa/dashboard-nova).
+- **Publicaciones:** Disponible en <a href="https://anvirfa.shinyapps.io/dashboard-nova/" target="_blank">shinyapps.io/dashboard-nova</a>, <a href="https://github.com/anvirfa/dashboard-nova" target="_blank">GitHub</a> y en el <a href="https://www.youtube.com/watch?v=Qp-hM2NmhRc" target="_blank">video demostrativo en YouTube</a>.
 </div>
 
 ## Vista principal del dashboard
@@ -218,7 +223,7 @@ knitr::include_graphics("captura1.png")
 <div class="box-warn">
 **Bondades del proyecto:** 
 
-- El dashboard consolida en una sola herramienta el análisis económico del periodo 2022–2025 de las ventas de la empresa Nova (Nombre cambiado por protección de datos). Las ventas acumuladas ascienden a S/ 42.78 millones y 1.59 millones de operaciones en las tres tiendas de NOVA, evidenciando una trayectoria de expansión comercial que alcanzó máximos históricos en 2025 en ingresos (S/ 11.56 millones), ticket promedio (S/ 27.90), utilidad bruta (S/ 3.18 millones) y margen bruto (27.51 %). Esta herramienta servirá para la toma de decisiones estratégicas del negocio.
+- El dashboard consolida en una sola herramienta el análisis económico del periodo 2022–2025 de las ventas de la empresa Nova (nombre ficticio elegido para efectos de protección de datos). La empresa se dedica a la venta de útiles escolares. En el periodo analizado, las ventas acumuladas ascienden a S/ 42.78 millones y 1.59 millones de operaciones en las tres tiendas de NOVA, evidenciando una trayectoria de expansión comercial que alcanzó máximos históricos en 2025 en ingresos (S/ 11.56 millones), ticket promedio (S/ 27.90), utilidad bruta (S/ 3.18 millones) y margen bruto (27.51 %). Consideramos que esta herramienta servirá para la toma de decisiones estratégicas del negocio.
 
 - Los filtros por tienda y año facilitan el análisis comparativo y evidencian patrones accionables: la fuerte estacionalidad de marzo y febrero (mayores ventas y tickets), el repunte de margen en diciembre y la concentración del 76.6 % de las ventas en la tienda P2.
 
@@ -233,7 +238,7 @@ knitr::include_graphics("captura1.png")
 **Limitaciones:** 
 
 - La base cubre únicamente el periodo 2022–2025 a nivel mensual, sin detalle por producto, canal o cliente, lo que restringe análisis de mayor granularidad, y el modelo MCO describe una asociación lineal sin establecer causalidad.
-- La inconsistencia detectada en la utilidad bruta de la tienda P3 requiere validación con la fuente contable original.
+
 - shinyapps.io en su capa gratuita limita las horas de uso activo mensual y el desempeño ante múltiples usuarios concurrentes.
 </div>
 
@@ -254,7 +259,7 @@ knitr::include_graphics("captura1.png")
 - Sievert, C. (2020). *Interactive Web-Based Data Visualization with R, plotly, and shiny*. Chapman and Hall/CRC. https://plotly-r.com
 - Wickham, H. (2016). *ggplot2: Elegant Graphics for Data Analysis*. Springer. https://ggplot2.tidyverse.org
 - Wickham, H. y Bryan, J. (2023). *readxl: Read Excel Files* [Paquete de R]. https://CRAN.R-project.org/package=readxl
-- Wickham, H., François, R., Henry, L., Müller, K. y Vaughan, D. (2023). *dplyr: A Grammar of Data Manipulation* [Paquete de R]. https://CRAN.R-project.org/package=dplyr
+
 
 ## Anexos
 
@@ -262,3 +267,4 @@ knitr::include_graphics("captura1.png")
 - **Anexo B. Informe técnico en RPubs.** Documento publicado en línea con el análisis detallado y los hallazgos del proyecto: [https://rpubs.com/anvirfa/dashboard-nova](https://rpubs.com/anvirfa/dashboard-nova)
 - **Anexo C. Dashboard interactivo en Shiny.** Aplicación web desplegada en `shinyapps.io` para explorar filtros, indicadores y resultados: [https://anvirfa.shinyapps.io/dashboard-nova/](https://anvirfa.shinyapps.io/dashboard-nova/)
 - **Anexo D. Presentación ejecutiva en RPubs.** Diapositivas del proyecto publicadas en línea: [https://rpubs.com/anvirfa/presentacion-nova](https://rpubs.com/anvirfa/presentacion-nova)
+- **Anexo E. Video del proyecto en YouTube.** Recorrido guiado por los indicadores y funcionalidades del dashboard: [https://www.youtube.com/watch?v=Qp-hM2NmhRc](https://www.youtube.com/watch?v=Qp-hM2NmhRc){target="_blank"}
