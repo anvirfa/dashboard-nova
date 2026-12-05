@@ -1,0 +1,264 @@
+---
+title: "Dashboard Interactivo de Análisis Comercial NOVA<br>(2022–2025)"
+author: "- Campos Lopez-Reyna Omar <br> - Flores Angeles Angela Virginia <br> - Garay Barboza Jhan <br> - Papel Alvarez Pilares <br> - Perez Orihuela Sergio Rene <br>"
+date: 'Docente: Prof. Joel Turco Quinto <br> <br> 03 de diciembre de 2026'
+output:
+  ioslides_presentation:
+    widescreen: true
+    smaller: false
+    transition: faster
+  slidy_presentation: default
+  beamer_presentation: default
+subtitle: Herramientas Informáticas I · Maestría en Economía
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+```
+
+<style>
+/* Paleta ejecutiva azul moderna */
+slides > slide.title-slide {
+  background: linear-gradient(135deg, #0F2942 0%, #1E4E79 65%, #2B6CB0 100%) !important;
+}
+slides > slide.title-slide hgroup h1 {
+  color: #FFFFFF !important;
+  font-size: 42px;
+  line-height: 1.2;
+}
+slides > slide.title-slide hgroup h2 {
+  color: #CFE4F7 !important;
+  font-size: 24px;
+}
+slides > slide.title-slide hgroup p {
+  color: #E2EEF9 !important;
+  font-size: 17px;
+  line-height: 1.45;
+  margin-top: 16px;
+}
+slides > slide {
+  background-color: #FFFFFF;
+  color: #1F2937;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+h2 {
+  color: #0F2942 !important;
+  border-bottom: 3px solid #2B6CB0;
+  padding-bottom: 6px;
+  font-weight: 600;
+}
+h3 {
+  color: #1E4E79 !important;
+}
+strong {
+  color: #0F2942;
+}
+a {
+  color: #1D4ED8;
+  text-decoration: none;
+  border-bottom: 1px solid #93C5FD;
+}
+.kpi-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 18px 0 22px 0;
+}
+.kpi-card {
+  flex: 1;
+  background: #F0F6FC;
+  border-left: 5px solid #1E4E79;
+  border-radius: 6px;
+  padding: 14px 16px;
+  text-align: left;
+}
+.kpi-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: #0F2942;
+  margin-bottom: 4px;
+}
+.kpi-label {
+  font-size: 14px;
+  color: #4B5563;
+}
+.box-note {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-left: 5px solid #2B6CB0;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-top: 10px;
+  font-size: 16px;
+}
+.box-warn {
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-left: 5px solid #D97706;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-top: 14px;
+  font-size: 17px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+  margin-top: 12px;
+}
+th {
+  background-color: #0F2942 !important;
+  color: #FFFFFF !important;
+  padding: 8px 10px !important;
+  text-align: left;
+}
+td {
+  padding: 7px 10px !important;
+  border-bottom: 1px solid #E2E8F0;
+}
+tr:nth-child(even) td {
+  background-color: #F8FAFC;
+}
+.two-col {
+  display: flex;
+  gap: 28px;
+  margin-top: 10px;
+}
+.col {
+  flex: 1;
+}
+.col ul li {
+  font-size: 13px !important;
+  line-height: 1.25 !important;
+  margin-bottom: 3px !important;
+}
+</style>
+
+## Objetivo
+
+<div class="two-col">
+<div class="col">
+
+### Objetivo general
+- Desarrollar un **dashboard interactivo en R Shiny** que responda diez preguntas de análisis comercial de la empresa **NOVA** (2022–2025), integrando limpieza de datos, visualización interactiva y análisis estadístico para decisiones basadas en evidencia.
+
+### Preguntas guías
+- **Preg.1:** ¿Cómo han evolucionado las ventas anuales de NOVA?
+- **Preg.2:** ¿Qué año presentó el mayor crecimiento en ventas?
+- **Preg.3:** ¿Cómo ha evolucionado la cantidad de operaciones?
+- **Preg.4:** ¿Cuál ha sido la evolución del ticket promedio?
+- **Preg.5:** ¿Qué meses registran los mayores y menores tickets?
+- **Preg.6:** ¿Cómo ha evolucionado la utilidad bruta?
+- **Preg.7:** ¿Qué porcentaje de margen bruto genera NOVA?
+- **Preg.8:** ¿Existe relación entre el ticket promedio y las ventas? (MCO)
+- **Preg.9:** ¿Qué meses presentan mejores resultados comerciales?
+- **Preg.10:** ¿El crecimiento de las ventas está acompañado de una mejora en la rentabilidad?
+
+</div>
+
+<div class="col">
+### Enlaces del proyecto
+
+<div class="box-note">
+**Dashboard interactivo (shinyapps.io):**<br>
+[anvirfa.shinyapps.io/dashboard-nova](https://anvirfa.shinyapps.io/dashboard-nova/)
+</div>
+
+<div class="box-note">
+**Informe técnico (RPubs):**<br>
+[rpubs.com/anvirfa/dashboard-nova](https://rpubs.com/anvirfa/dashboard-nova)
+</div>
+
+<div class="box-note">
+**Presentación ejecutiva (RPubs):**<br>
+[rpubs.com/anvirfa/presentacion-nova](https://rpubs.com/anvirfa/presentacion-nova)
+</div>
+
+<div class="box-note">
+**Repositorio de código (GitHub):**<br>
+[github.com/anvirfa/dashboard-nova](https://github.com/anvirfa/dashboard-nova)
+</div>
+</div>
+</div>
+
+## Características de la base de datos
+
+<div class="box-warn">
+
+- <strong>Fuente y periodo:</strong> <code>data_ventas.xlsx</code> (<code>Hoja1</code>), cobertura mensual de enero de 2022 a diciembre de 2025 (48 meses).<br>
+
+- <strong>Unidad de observación:</strong> cierre mensual por tienda (144 registros: 3 tiendas —P1, P2 y P3— × 48 meses, sin valores nulos).<br>
+
+- <strong>Variables:</strong> <code>Tienda</code>, <code>Año</code>, <code>Mes</code>, <code>Cantidad</code>, <code>Monto</code>, <code>Utilidada_bruta</code>, <code>Porcentaje</code> y <code>Ticket</code>.<br>
+
+- <strong>Observación de calidad:</strong> en P3, <code>Utilidada_bruta</code> iguala exactamente a <code>Monto</code> en los 48 meses pese a que <code>Porcentaje</code> promedia 26.34 % (en línea con P1 y P2); se preserva sin alterar la base cruda y queda marcado para validación contable.
+
+</div>
+
+**Fuente:** `data_ventas.xlsx` (hoja `Hoja1`). **Variables:** `Tienda`, `Año`, `Mes`, `Cantidad`, `Monto`, `Utilidada_bruta`, `Porcentaje`, `Ticket`.
+
+## Descripción del dashboard
+
+<div class="box-warn">
+- **Estructura y funciones:** El dashboard fue desarrollado en R con los paquetes Shiny y shinydashboard, bajo una arquitectura de dos componentes: interfaz de usuario (UI) y lógica del servidor (server). Los datos se importan desde Excel con `readxl`, se transforman con `dplyr` y se visualizan con `ggplot2` en su versión interactiva mediante `plotly`, siguiendo principios de diseño de tableros orientados a la comunicación efectiva de indicadores.
+
+- **Interfaz:** Se organiza en 5 pestañas temáticas alineadas a las 10 preguntas de negocio (más un comparativo mensual de ventas por tienda), con filtros dinámicos por tienda (Todas, P1, P2, P3) y año (2022–2025), guía rápida de uso, mensajes de validación, KPIs reactivos, tooltips dinámicos, tabla resumen ponderada y modelo lineal descriptivo por Mínimos Cuadrados Ordinarios (MCO).
+
+- **Publicación web:** Disponible en [shinyapps.io/dashboard-nova](https://anvirfa.shinyapps.io/dashboard-nova/) y [GitHub](https://github.com/anvirfa/dashboard-nova).
+</div>
+
+## Vista principal del dashboard
+
+```{r fig-interfaz, echo=FALSE, fig.align="center", out.extra='style="max-height:460px; width:auto; border:1px solid #CBD5E1; border-radius:6px;"'}
+knitr::include_graphics("captura1.png")
+```
+
+## Conclusiones: Bondades del proyecto
+
+<div class="box-warn">
+**Bondades del proyecto:** 
+
+- El dashboard consolida en una sola herramienta el análisis económico del periodo 2022–2025 de las ventas de la empresa Nova (Nombre cambiado por protección de datos). Las ventas acumuladas ascienden a S/ 42.78 millones y 1.59 millones de operaciones en las tres tiendas de NOVA, evidenciando una trayectoria de expansión comercial que alcanzó máximos históricos en 2025 en ingresos (S/ 11.56 millones), ticket promedio (S/ 27.90), utilidad bruta (S/ 3.18 millones) y margen bruto (27.51 %). Esta herramienta servirá para la toma de decisiones estratégicas del negocio.
+
+- Los filtros por tienda y año facilitan el análisis comparativo y evidencian patrones accionables: la fuerte estacionalidad de marzo y febrero (mayores ventas y tickets), el repunte de margen en diciembre y la concentración del 76.6 % de las ventas en la tienda P2.
+
+- El análisis estadístico integrado (variaciones porcentuales, modelo MCO y márgenes ponderados) permitió verificar que el crecimiento de las ventas no siempre estuvo acompañado de mayor rentabilidad, un hallazgo relevante para la gestión comercial.
+
+- La arquitectura Shiny + GitHub + shinyapps.io garantiza reproducibilidad, trazabilidad del código y acceso público gratuito al producto final.
+</div>
+
+## Conclusiones: Limitaciones y mejoras
+
+<div class="box-warn">
+**Limitaciones:** 
+
+- La base cubre únicamente el periodo 2022–2025 a nivel mensual, sin detalle por producto, canal o cliente, lo que restringe análisis de mayor granularidad, y el modelo MCO describe una asociación lineal sin establecer causalidad.
+- La inconsistencia detectada en la utilidad bruta de la tienda P3 requiere validación con la fuente contable original.
+- shinyapps.io en su capa gratuita limita las horas de uso activo mensual y el desempeño ante múltiples usuarios concurrentes.
+</div>
+
+<div class="box-warn">
+**Futuras mejoras:** 
+
+- Incorporar variables adicionales (categorías de producto, costos detallados, canal de venta) y series más largas para profundizar el análisis de rentabilidad.
+
+- Añadir módulos de pronóstico de ventas con modelos de series temporales (por ejemplo, con los paquetes `forecast` o `prophet`) y alertas automáticas ante caídas de margen.
+
+- Incorporar descarga directa de reportes filtrados en formato CSV/Excel desde el propio tablero y habilitar la actualización automática de datos.
+</div>
+
+## Referencia bibliográfica
+
+- Chang, W., Cheng, J., Allaire, J. J., Sievert, C., Schloerke, B., Xie, Y., Allen, J., McPherson, J., Dipert, A. y Borges, B. (2024). *shiny: Web Application Framework for R* [Paquete de R]. https://CRAN.R-project.org/package=shiny
+- Few, S. (2006). *Information Dashboard Design: The Effective Visual Communication of Data*. O’Reilly Media.
+- Sievert, C. (2020). *Interactive Web-Based Data Visualization with R, plotly, and shiny*. Chapman and Hall/CRC. https://plotly-r.com
+- Wickham, H. (2016). *ggplot2: Elegant Graphics for Data Analysis*. Springer. https://ggplot2.tidyverse.org
+- Wickham, H. y Bryan, J. (2023). *readxl: Read Excel Files* [Paquete de R]. https://CRAN.R-project.org/package=readxl
+- Wickham, H., François, R., Henry, L., Müller, K. y Vaughan, D. (2023). *dplyr: A Grammar of Data Manipulation* [Paquete de R]. https://CRAN.R-project.org/package=dplyr
+
+## Anexos
+
+- **Anexo A. Código fuente de la aplicación.** Archivo `app.R` completo, disponible en GitHub: [https://github.com/anvirfa/dashboard-nova](https://github.com/anvirfa/dashboard-nova)
+- **Anexo B. Informe técnico en RPubs.** Documento publicado en línea con el análisis detallado y los hallazgos del proyecto: [https://rpubs.com/anvirfa/dashboard-nova](https://rpubs.com/anvirfa/dashboard-nova)
+- **Anexo C. Dashboard interactivo en Shiny.** Aplicación web desplegada en `shinyapps.io` para explorar filtros, indicadores y resultados: [https://anvirfa.shinyapps.io/dashboard-nova/](https://anvirfa.shinyapps.io/dashboard-nova/)
+- **Anexo D. Presentación ejecutiva en RPubs.** Diapositivas del proyecto publicadas en línea: [https://rpubs.com/anvirfa/presentacion-nova](https://rpubs.com/anvirfa/presentacion-nova)
