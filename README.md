@@ -54,6 +54,7 @@ Desarrollar un dashboard interactivo en **R Shiny** que responda diez preguntas 
 | 🚀 **Dashboard interactivo** | shinyapps.io | [https://anvirfa.shinyapps.io/dashboard-nova/](https://anvirfa.shinyapps.io/dashboard-nova/) |
 | 📄 **Informe técnico** | RPubs | [https://rpubs.com/anvirfa/dashboard-nova](https://rpubs.com/anvirfa/dashboard-nova) |
 | 📽️ **Presentación ejecutiva** | RPubs | [https://rpubs.com/anvirfa/presentacion-nova](https://rpubs.com/anvirfa/presentacion-nova) |
+| 🎬 **Video del proyecto** | YouTube | [https://www.youtube.com/watch?v=Qp-hM2NmhRc](https://www.youtube.com/watch?v=Qp-hM2NmhRc) |
 
 ---
 
