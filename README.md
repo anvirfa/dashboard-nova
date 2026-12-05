@@ -2,12 +2,7 @@
 
 # 📊 Dashboard Comercial Interactivo — NOVA (2022–2025)
 
-**Evolución de ventas, operaciones, ticket promedio y rentabilidad por tienda (P1, P2 y P3)**
-
-[![R](https://img.shields.io/badge/R-4.6.2-276DC3?style=for-the-badge&logo=r&logoColor=white)](https://www.r-project.org/)
-[![Shiny](https://img.shields.io/badge/Shiny-Dashboard-3498DB?style=for-the-badge&logo=rstudio&logoColor=white)](https://anvirfa.shinyapps.io/dashboard-nova/)
-[![Plotly](https://img.shields.io/badge/Plotly-Interactivo-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)](https://plotly.com/r/)
-[![RPubs](https://img.shields.io/badge/RPubs-Informe%20y%20Slides-75AADB?style=for-the-badge&logo=bookstack&logoColor=white)](https://rpubs.com/anvirfa/dashboard-nova)
+**Producto Académico Colaborativo (PAC) de la asignatura Herramientas Informáticas I (Maestría en Economía con especialización en Data Analytics — Universidad Continental)**
 
 </div>
 
@@ -21,7 +16,7 @@
 - **Docente:** Prof. Joel Turco Quinto
 - **Fecha de entrega:** 03/12/2026
 
-**Equipo de trabajo (participación activa):**
+**Equipo de trabajo**
 
 | Integrantes |
 | :--- |
