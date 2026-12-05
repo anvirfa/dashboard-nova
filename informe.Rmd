@@ -1,0 +1,218 @@
+---
+title: "Dashboard interactivo de análisis comercial de Nova (2022-2025)"
+author: "Campos Lopez-Reyna Omar · Flores Angeles Angela Virginia · Garay Barboza Jhan · Papel Alvarez Pilares · Perez Orihuela Sergio Rene"
+date: "03 de diciembre de 2026"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
+    theme: flatly
+    highlight: tango
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+# 1. Presentación
+
+**Título del proyecto:** Dashboard interactivo para el análisis comercial de NOVA: evolución de ventas, operaciones, ticket promedio y rentabilidad (2022-2025)
+
+**Asignatura:** Herramientas Informáticas I
+
+**Programa:** Maestría en Economía — Especialización en Data Analytics
+
+**Miembros del equipo (participación activa):**
+
+- Campos Lopez-Reyna Omar
+- Flores Angeles Angela Virginia
+- Garay Barboza Jhan
+- Papel Alvarez Pilares
+- Perez Orihuela Sergio Rene
+
+**Docente:** Prof. Joel Turco Quinto
+
+**Fecha de entrega:** 03/12/2026
+
+---
+
+# 2. Objetivo del dashboard
+
+## 2.1 Objetivo general
+
+Desarrollar un dashboard interactivo en R Shiny que responda diez preguntas de análisis comercial de la empresa NOVA a partir de su base de datos de ventas mensuales del periodo 2022-2025, integrando la manipulación de datos, la visualización interactiva y el análisis estadístico para apoyar la toma de decisiones comerciales basada en evidencia.
+
+## 2.2 Objetivos específicos
+
+- Analizar la evolución de las ventas anuales y determinar el año de mayor crecimiento.
+- Examinar el comportamiento de la cantidad de operaciones y del ticket promedio, identificando los meses con mayores y menores tickets.
+- Evaluar la evolución de la utilidad bruta y del margen bruto porcentual de la empresa.
+- Determinar la relación entre el ticket promedio y las ventas, identificar los meses con mejores resultados comerciales y verificar si el crecimiento de las ventas estuvo acompañado de una mejora en la rentabilidad.
+
+## 2.3 Enlaces del proyecto
+
+- **Repositorio en GitHub:** [https://github.com/anvirfa/dashboard-nova](https://github.com/anvirfa/dashboard-nova)
+- **Dashboard publicado en shinyapps.io:** [https://anvirfa.shinyapps.io/dashboard-nova/](https://anvirfa.shinyapps.io/dashboard-nova/)
+- **Informe publicado en RPubs:** [https://rpubs.com/anvirfa/dashboard-nova](https://rpubs.com/anvirfa/dashboard-nova)
+- **Presentación publicada en RPubs:** [https://rpubs.com/anvirfa/presentacion-nova](https://rpubs.com/anvirfa/presentacion-nova)
+
+---
+
+# 3. Características de la base de datos usada
+
+## 3.1 Descripción general
+
+La base de datos **DATA VENTAS** (`data_ventas.xlsx`, hoja `Hoja1`) contiene el registro mensual de las operaciones comerciales de las tres tiendas de NOVA. Presenta la siguiente estructura:
+
+- **Observaciones:** 144 registros, sin valores nulos ni duplicados
+- **Cobertura:** 3 tiendas (P1, P2 y P3)
+- **Periodo:** enero de 2022 a diciembre de 2025 (48 meses por tienda)
+- **Periodicidad:** mensual
+- **Ventas acumuladas del periodo:** S/ 42'775,808.09, con 1'589,568 operaciones
+
+## 3.2 Variables
+
+| Variable | Descripción | Tipo |
+|----------|-------------|------|
+| `Tienda` | Identificador de la tienda (P1, P2, P3) | Carácter |
+| `Año` | Año de la observación (2022-2025) | Numérica entera |
+| `Mes` | Mes de la observación (enero a diciembre) | Carácter |
+| `Cantidad` | Número de operaciones de venta del mes | Numérica entera |
+| `Monto` | Monto total de ventas del mes | Numérica |
+| `Utilidada_bruta` | Utilidad bruta del mes (ver nota de calidad) | Numérica |
+| `Porcentaje` | Margen bruto del mes (utilidad bruta / monto) | Numérica |
+| `Ticket` | Ticket promedio del mes (monto / cantidad) | Numérica |
+
+```{r carga-datos}
+library(readxl)
+library(dplyr)
+
+ventas <- read_excel("data_ventas.xlsx", sheet = "Hoja1") %>%
+  rename_with(~ trimws(.x))          # elimina espacios en nombres de columnas
+
+glimpse(ventas)
+summary(ventas)
+```
+
+## 3.3 Hallazgos de calidad de datos y limpieza aplicada
+
+Durante la exploración de la base se identificaron tres incidencias, documentadas y corregidas en la etapa de manipulación con `dplyr`, sin alterar los valores originales de las variables válidas:
+
+1. La columna `Cantidad` incluía un espacio en blanco al final de su nombre, lo que generaba errores al referenciarla; se corrigió con una limpieza de nombres (`trimws`).
+2. El nombre `Utilidada_bruta` presenta un error tipográfico en el archivo fuente; se mantuvo controlado en la importación y se documenta en el diccionario de datos (Anexo B).
+3. En la tienda P3, la columna `Utilidada_bruta` replica exactamente el valor de `Monto` en los 48 registros, lo que implicaría un margen del 100 %, inconsistente con su propia columna `Porcentaje` (promedio 26.34 %, coherente con P1 y P2). Esta observación metodológica se documenta en el Anexo B para su validación con la fuente contable original.
+
+---
+
+# 4. Descripción del dashboard
+
+## 4.1 Estructura general
+
+El dashboard fue desarrollado en R con los paquetes **Shiny** (Chang et al., 2024) y **shinydashboard**, bajo una arquitectura de dos componentes: interfaz de usuario (UI) y lógica del servidor (server). Los datos se importan desde Excel con `readxl` (Wickham y Bryan, 2023), se transforman con `dplyr` (Wickham et al., 2023) y se visualizan con `ggplot2` (Wickham, 2016) en su versión interactiva mediante `plotly` (Sievert, 2020), siguiendo principios de diseño de tableros orientados a la comunicación efectiva de indicadores (Few, 2006). La interfaz se organiza en cinco pestañas temáticas que responden directamente a las diez preguntas de análisis, con filtros dinámicos por tienda y año, mensajes de validación ante filtros insuficientes y una tabla resumen ponderada junto con un modelo lineal descriptivo por Mínimos Cuadrados Ordinarios (MCO).
+
+## 4.2 Preguntas guías y principales resultados
+
+| N.° | Pregunta de análisis | Indicador | Solución en el dashboard |
+|-----|----------------------|-----------|--------------------------|
+| 1 | ¿Cómo han evolucionado las ventas anuales de NOVA? | Monto de ventas | Gráfico de barras/líneas anual, por tienda y consolidado |
+| 2 | ¿Qué año presentó el mayor crecimiento en ventas? | Variación porcentual | Tabla y gráfico de variación % interanual |
+| 3 | ¿Cómo ha evolucionado la cantidad de operaciones? | Cantidad | Serie temporal mensual de operaciones |
+| 4 | ¿Cuál ha sido la evolución del ticket promedio? | Ticket promedio | Serie temporal del ticket con filtro por tienda |
+| 5 | ¿Qué meses registran los mayores y menores tickets? | Ticket mensual | Ranking de barras del ticket por mes |
+| 6 | ¿Cómo ha evolucionado la utilidad bruta? | Utilidad bruta | Serie temporal mensual y anual de utilidad |
+| 7 | ¿Qué porcentaje de margen bruto genera NOVA? | Margen bruto (%) | Indicador KPI y gráfico por tienda/periodo |
+| 8 | ¿Existe relación entre el ticket promedio y las ventas? | Modelo MCO ($R^2$) | Dispersión ticket vs. ventas con ajuste lineal MCO |
+| 9 | ¿Qué meses presentan mejores resultados comerciales? | Ventas y utilidad | Ranking mensual y mapa de calor mes x año |
+| 10 | ¿El crecimiento de las ventas está acompañado de una mejora en la rentabilidad? | Ventas vs. margen | Gráfico comparativo de crecimiento y margen anual |
+
+**Principales resultados que evidencia el dashboard:**
+
+- **Ventas anuales (P1):** crecieron de S/ 9'498,293.83 (2022) a S/ 11'557,240.75 (2025), con una contracción intermedia en 2024 (S/ 10'485,262.57).
+- **Mayor crecimiento (P2):** el año 2023, con una variación de +18.28 % consolidado (P1: +23.66 %, P2: +18.18 %, P3: +4.61 %); 2024 cayó -6.67 % y 2025 se recuperó con +10.22 %.
+- **Operaciones (P3):** pasaron de 367,306 (2022) a 414,223 (2025), un crecimiento acumulado de 12.77 %, con leve retroceso en 2024 (403,275).
+- **Ticket promedio anual (P4):** S/ 25.86 (2022), S/ 27.76 (2023), S/ 26.00 (2024) y S/ 27.90 (2025); crecimiento acumulado de 7.89 %.
+- **Meses de mayor y menor ticket (P5):** los mayores tickets se registran en marzo (S/ 55.08 ponderado) y febrero (S/ 47.30); los menores, en noviembre (S/ 20.14), julio (S/ 19.95) y junio (S/ 19.96).
+- **Utilidad bruta anual (P6):** S/ 2'599,719.78 (2022), S/ 2'843,953.26 (2023), S/ 2'763,763.13 (2024) y S/ 3'179,466.75 (2025), con máximo histórico en 2025.
+- **Margen bruto (P7):** 26.62 % promedio del periodo; por año: 27.37 % (2022), 25.31 % (2023), 26.36 % (2024) y 27.51 % (2025). Por tienda: P1 25.93 %, P2 27.47 % y P3 26.34 %.
+- **Relación ticket-ventas por MCO (P8):** sobre los 144 cierres mensuales, cada S/ 1 adicional en el ticket promedio se asocia con un aumento promedio de S/ 14,227.13 en las ventas mensuales ($R^2 = 0.35$, explicando el 34.79 % de la variabilidad total, mientras el 65.21 % restante responde a cantidad de clientes, estacionalidad escolar y diferencias de escala entre tiendas). Es una relación descriptiva y no causal.
+- **Mejores meses comerciales (P9):** marzo concentra las mayores ventas (S/ 9'793,168.83) y utilidad (S/ 2'473,450.40) del histórico; diciembre destaca por el mayor margen (33.65 %) y segundo lugar en utilidad (S/ 1'185,563.85); junio y julio son los meses más débiles en ventas.
+- **Crecimiento vs. rentabilidad (P10):** no siempre van de la mano: en 2023 las ventas crecieron 18.28 % pero el margen cayó de 27.37 % a 25.31 %; en 2024 las ventas cayeron 6.67 % y el margen mejoró a 26.36 %; solo en 2025 ambos indicadores mejoraron simultáneamente (+10.22 % en ventas y 27.51 % de margen).
+
+## 4.3 Funcionalidades interactivas
+
+- **Filtros dinámicos** por tienda (Todas, P1, P2, P3) y selección múltiple de años (2022 a 2025), con mensajes de validación cuando se selecciona un único año en gráficos comparativos.
+- **Tarjetas de indicadores (KPI):** ventas acumuladas, operaciones, ticket promedio ponderado y margen bruto del subconjunto filtrado.
+- **Gráficos interactivos con `plotly`:** tooltips con valores exactos, zoom y descarga de imágenes.
+- **Tabla resumen ponderada y modelo estadístico MCO** dinámicos en la quinta pestaña del tablero.
+
+## 4.4 Capturas de pantalla
+
+<!-- Descomenta cada línea `![...](capturaX.png)` una vez que guardes las capturas
+     en C:/pac_nova/ con esos nombres exactos (sin mostrar tokens ni claves). -->
+
+### Figura 1. Vista principal del dashboard
+
+*Panel principal del dashboard: filtros por tienda y año, con las tarjetas de indicadores (KPI) del negocio.*
+
+<!-- ![Vista principal del dashboard](captura1.png) -->
+
+```{r fig-interfaz, echo=FALSE, out.width="100%", fig.align="center"}
+knitr::include_graphics("captura1.png")
+```
+
+
+## 4.5 Detalles técnicos
+
+- **Lenguaje y entorno:** R versión 4.6.2 y RStudio (carpeta de trabajo `C:/pac_nova/`)
+- **Paquetes utilizados:** `shiny`, `shinydashboard`, `readxl`, `dplyr`, `ggplot2`, `plotly`, `scales`, `rsconnect`
+- **Control de versiones:** Git con repositorio público en GitHub ([https://github.com/anvirfa/dashboard-nova](https://github.com/anvirfa/dashboard-nova))
+- **Despliegue:** shinyapps.io mediante `rsconnect::deployApp()` ([https://anvirfa.shinyapps.io/dashboard-nova/](https://anvirfa.shinyapps.io/dashboard-nova/))
+
+---
+
+# 5. Conclusiones
+
+## 5.1 Bondades del proyecto
+
+- El dashboard consolida en una sola herramienta web las diez preguntas de análisis comercial de NOVA, permitiendo explorar 48 meses de operación de las tres tiendas sin conocimientos de programación.
+- Los filtros por tienda y año facilitan el análisis comparativo y evidencian patrones accionables: la fuerte estacionalidad de marzo y febrero (mayores ventas y tickets), el repunte de margen en diciembre y la concentración del 76.6 % de las ventas en la tienda P2.
+- El análisis estadístico integrado (variaciones porcentuales, modelo MCO y márgenes ponderados) permitió verificar que el crecimiento de las ventas no siempre estuvo acompañado de mayor rentabilidad, un hallazgo relevante para la gestión comercial.
+- La arquitectura Shiny + GitHub + shinyapps.io garantiza reproducibilidad, trazabilidad del código y acceso público gratuito al producto final.
+
+## 5.2 Limitaciones
+
+- La base cubre únicamente el periodo 2022-2025 a nivel mensual, sin detalle por producto, canal o cliente, lo que restringe análisis de mayor granularidad, y el modelo MCO describe una asociación lineal sin establecer causalidad.
+- shinyapps.io en su capa gratuita limita las horas de uso activo mensual y el desempeño ante múltiples usuarios concurrentes.
+
+## 5.3 Futuras mejoras
+
+- Incorporar variables adicionales (categorías de producto, costos detallados, canal de venta) y series más largas para profundizar el análisis de rentabilidad.
+- Añadir módulos de pronóstico de ventas con modelos de series temporales (por ejemplo, con los paquetes `forecast` o `prophet`) y alertas automáticas ante caídas de margen.
+- Incorporar descarga directa de reportes filtrados en formato CSV/Excel desde el propio tablero y habilitar la actualización automática de datos.
+
+---
+
+# 6. Referencia bibliográfica
+
+Chang, W., Cheng, J., Allaire, J. J., Sievert, C., Schloerke, B., Xie, Y., Allen, J., McPherson, J., Dipert, A. y Borges, B. (2024). *shiny: Web Application Framework for R* [Paquete de R]. https://CRAN.R-project.org/package=shiny
+
+Few, S. (2006). *Information Dashboard Design: The Effective Visual Communication of Data*. O'Reilly Media.
+
+Sievert, C. (2020). *Interactive Web-Based Data Visualization with R, plotly, and shiny*. Chapman and Hall/CRC. https://plotly-r.com
+
+Wickham, H. (2016). *ggplot2: Elegant Graphics for Data Analysis*. Springer. https://ggplot2.tidyverse.org
+
+Wickham, H. y Bryan, J. (2023). *readxl: Read Excel Files* [Paquete de R]. https://CRAN.R-project.org/package=readxl
+
+Wickham, H., François, R., Henry, L., Müller, K. y Vaughan, D. (2023). *dplyr: A Grammar of Data Manipulation* [Paquete de R]. https://CRAN.R-project.org/package=dplyr
+
+---
+
+# 7. Anexos
+
+**Anexo A. Código fuente de la aplicación.** Archivo `app.R` completo, disponible en el repositorio de GitHub: [https://github.com/anvirfa/dashboard-nova](https://github.com/anvirfa/dashboard-nova)
+
+**Anexo B. Diccionario de datos y registro de limpieza.** Descripción de las ocho variables de `data_ventas.xlsx` y detalle de las observaciones de calidad: (i) eliminación del espacio final en el nombre `Cantidad`; (ii) control del nombre original `Utilidada_bruta`; (iii) detección de que en la tienda P3 `Utilidada_bruta` replica `Monto`, recomendándose contrastar con los registros contables frente a la columna `Porcentaje`.
+
+**Anexo C. Evidencias de trabajo colaborativo.** Actas de reunión, capturas del tablero de tareas e historial de confirmaciones en GitHub.
