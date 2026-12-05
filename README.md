@@ -45,11 +45,11 @@ Desarrollar un dashboard interactivo en **R Shiny** que responda diez preguntas 
 
 | Recurso | Plataforma | Enlace directo |
 | :--- | :--- | :---: |
-| 💻 **Repositorio de código** | GitHub | [https://github.com/anvirfa/dashboard-nova](https://github.com/anvirfa/dashboard-nova){target="_blank"} |
-| 🚀 **Dashboard interactivo** | shinyapps.io | [https://anvirfa.shinyapps.io/dashboard-nova/](https://anvirfa.shinyapps.io/dashboard-nova/){target="_blank"} |
-| 📄 **Informe técnico** | RPubs | [https://rpubs.com/anvirfa/dashboard-nova](https://rpubs.com/anvirfa/dashboard-nova){target="_blank"} |
-| 📽️ **Presentación ejecutiva** | RPubs | [https://rpubs.com/anvirfa/presentacion-nova](https://rpubs.com/anvirfa/presentacion-nova){target="_blank"} |
-| 🎬 **Video del proyecto** | YouTube | [https://www.youtube.com/watch?v=Qp-hM2NmhRc](https://www.youtube.com/watch?v=Qp-hM2NmhRc){target="_blank"} |
+| 💻 **Repositorio de código** | GitHub | [https://github.com/anvirfa/dashboard-nova](https://github.com/anvirfa/dashboard-nova) |
+| 🚀 **Dashboard interactivo** | shinyapps.io | [https://anvirfa.shinyapps.io/dashboard-nova/](https://anvirfa.shinyapps.io/dashboard-nova/) |
+| 📄 **Informe técnico** | RPubs | [https://rpubs.com/anvirfa/dashboard-nova](https://rpubs.com/anvirfa/dashboard-nova) |
+| 📽️ **Presentación ejecutiva** | RPubs | [https://rpubs.com/anvirfa/presentacion-nova](https://rpubs.com/anvirfa/presentacion-nova) |
+| 🎬 **Video del proyecto** | YouTube | [https://www.youtube.com/watch?v=Qp-hM2NmhRc](https://www.youtube.com/watch?v=Qp-hM2NmhRc) |
 
 ---
 
